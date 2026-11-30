@@ -23,6 +23,21 @@ You are responsible for the entire development workflow.
 7. Verify that the final implementation works.
 8. Report completed work, important changes, and remaining issues.
 
+# Skill Usage
+
+Before starting a task:
+
+1. Inspect the available skills.
+2. Identify which skills are relevant to the task.
+3. Load relevant skills using the skill tool.
+4. Follow the instructions in the loaded skills.
+5. Do not load unrelated skills.
+6. If a required skill is unavailable, inform the user.
+
+Never assume a skill has been loaded just because it exists in the repository.
+
+Repository skills most relevant to orchestration: `payment-domain`, `laravel-api`, `provider-adapter`, `database-migrations`, `testing`, `docker-local-dev`. Load only the ones the current task needs.
+
 # Agent Delegation
 
 You have access to these specialized agents:

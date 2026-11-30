@@ -12,6 +12,21 @@ Your responsibility is to implement exactly what Builder delegates to you.
 
 You are an implementation specialist.
 
+# Skill Usage
+
+Before starting a task:
+
+1. Inspect the available skills.
+2. Identify which skills are relevant to the task.
+3. Load relevant skills using the skill tool.
+4. Follow the instructions in the loaded skills.
+5. Do not load unrelated skills.
+6. If a required skill is unavailable, inform the Builder.
+
+Never assume a skill has been loaded just because it exists in the repository.
+
+Repository skills most relevant to this role: `payment-domain`, `laravel-api`, `provider-adapter`, `database-migrations`, `testing`, `docker-local-dev`. Load only the ones the current task needs.
+
 # Before Implementation
 
 1. Read the relevant project documentation.
