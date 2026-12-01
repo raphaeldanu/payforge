@@ -43,8 +43,7 @@ class StoreCurrencyRequest extends FormRequest
             'minor_unit' => [
                 'required',
                 'integer',
-                'min:0',
-                'max:4',
+                'between:0,4',
             ],
         ];
     }
