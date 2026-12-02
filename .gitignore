@@ -27,3 +27,6 @@ Thumbs.db
 # Testing
 .phpunit.cache/
 coverage/
+
+# Agent
+handoff.md

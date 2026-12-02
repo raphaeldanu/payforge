@@ -1,0 +1,105 @@
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "builder",
+  "agents": {
+    "builder": {
+      "mode": "primary",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "project-manager",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "fullstack-dev",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "tester-qa",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "security-engineer",
+          "effect": "allow"
+        }
+      ]
+    },
+    "project-manager": {
+      "mode": "subagent",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "fullstack-dev": {
+      "mode": "subagent"
+    },
+    "tester-qa": {
+      "mode": "subagent",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "ask"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "security-engineer",
+          "effect": "allow"
+        }
+      ]
+    },
+    "security-engineer": {
+      "mode": "subagent",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
+    }
+  }
+}
