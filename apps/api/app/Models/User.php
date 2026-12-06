@@ -3,16 +3,19 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Enums\UserAccountType;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'account_type'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser
 {
@@ -30,16 +33,35 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'is_admin' => 'boolean',
             'password' => 'hashed',
+            'account_type' => UserAccountType::class,
         ];
     }
+
+    // ------------ RELATIONSHIP --------------------------
+
+    public function merchantDetail(): HasOne
+    {
+        return $this->hasOne(MerchantDetail::class);
+    }
+
+    // ------------ END RELATIONSHIP ----------------------
 
     public function isAdmin(): bool
     {
         return $this->is_admin === true;
     }
 
+    public function isMerchant(): bool
+    {
+        return $this->account_type === UserAccountType::MERCHANT;
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
+        info('Is Admin', [
+            $this->isAdmin(), $panel->getId(),
+        ]);
+
         return $panel->getId() === 'admin' && $this->isAdmin();
     }
 }

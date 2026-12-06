@@ -21,6 +21,12 @@ it('forbids non-admin users from the admin panel', function () {
         ->assertForbidden();
 });
 
+it('forbids merchant accounts from the admin panel', function () {
+    $this->actingAs(User::factory()->merchant()->create())
+        ->get('/admin')
+        ->assertForbidden();
+});
+
 it('allows admin users to access the admin panel', function () {
     $this->actingAs(User::factory()->admin()->create())
         ->get('/admin')
