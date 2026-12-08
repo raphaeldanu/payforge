@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Merchants\Tables;
 
 use App\Enums\MerchantStatus;
+use App\Filament\Resources\Merchants\Actions\MerchantPasswordActions;
 use App\Filament\Resources\Merchants\Actions\MerchantStatusActions;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
@@ -84,6 +85,7 @@ class MerchantsTable
 
                     MerchantStatusActions::activate()->hiddenLabel(),
                     MerchantStatusActions::suspend()->hiddenLabel(),
+                    MerchantPasswordActions::resetPassword()->hiddenLabel(),
                 ])->buttonGroup(),
             ])
             ->defaultSort('created_at', 'desc');

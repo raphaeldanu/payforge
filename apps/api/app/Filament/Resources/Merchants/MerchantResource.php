@@ -6,6 +6,7 @@ use App\Enums\UserAccountType;
 use App\Filament\Resources\Merchants\Pages\CreateMerchant;
 use App\Filament\Resources\Merchants\Pages\EditMerchant;
 use App\Filament\Resources\Merchants\Pages\ListMerchants;
+use App\Filament\Resources\Merchants\Pages\ResetMerchantPassword;
 use App\Filament\Resources\Merchants\Schemas\MerchantForm;
 use App\Filament\Resources\Merchants\Tables\MerchantsTable;
 use App\Models\User;
@@ -62,6 +63,7 @@ class MerchantResource extends Resource
             'index' => ListMerchants::route('/'),
             'create' => CreateMerchant::route('/create'),
             'edit' => EditMerchant::route('/{record}/edit'),
+            'reset-password' => ResetMerchantPassword::route('/{record}/reset-password'),
         ];
     }
 }
