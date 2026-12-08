@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Currencies\Tables;
 use App\Enums\CurrencyStatus;
 use App\Filament\Resources\Currencies\Actions\CurrencyStatusActions;
 use App\Filament\Resources\Currencies\Schemas\CurrencyForm;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\FontWeight;
@@ -50,10 +51,12 @@ class CurrenciesTable
                     ->options(CurrencyForm::statusOptions()),
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
-                CurrencyStatusActions::activate(),
-                CurrencyStatusActions::deactivate(),
+                ActionGroup::make([
+                    ViewAction::make()->hiddenLabel(),
+                    EditAction::make()->hiddenLabel(),
+                    CurrencyStatusActions::activate()->hiddenLabel(),
+                    CurrencyStatusActions::deactivate()->hiddenLabel(),
+                ])->buttonGroup(),
             ])
             ->paginated([10, 25, 50, 100])
             ->defaultPaginationPageOption(25)
