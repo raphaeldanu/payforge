@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Enums\MerchantStatus;
 use App\Enums\UserAccountType;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
@@ -58,10 +59,13 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        info('Is Admin', [
-            $this->isAdmin(), $panel->getId(),
-        ]);
+        return match ($panel->getId()) {
+            'admin' => $this->isAdmin(),
 
-        return $panel->getId() === 'admin' && $this->isAdmin();
+            'merchant' => $this->isMerchant()
+                && $this->merchantDetail?->status === MerchantStatus::ACTIVE,
+
+            default => false,
+        };
     }
 }
