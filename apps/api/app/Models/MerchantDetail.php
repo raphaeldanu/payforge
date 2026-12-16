@@ -7,6 +7,7 @@ use Database\Factories\MerchantDetailFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class MerchantDetail extends Model
@@ -53,6 +54,11 @@ class MerchantDetail extends Model
     public function currency(): BelongsTo
     {
         return $this->belongsTo(Currency::class);
+    }
+
+    public function apiCredentials(): HasMany
+    {
+        return $this->hasMany(MerchantApiCredentials::class);
     }
 
     // ------------ END RELATIONSHIP ----------------------
